@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: LU3G Chiusure 1.2.0\n"
+"Project-Id-Version: LU3G Chiusure 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/lu3gofficial/lu3g-chiusure/issues\n"
-"POT-Creation-Date: 2026-11-23 11:43+0100\n"
+"POT-Creation-Date: 2026-12-21 14:21+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,28 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: includes/class-plugin.php:214
-msgid "Elementor, colore Primario del kit"
-msgstr ""
-
-#. translators: %s: slug del colore
-#: includes/class-plugin.php:232
-#, php-format
-msgid "tavolozza del tema (%s)"
-msgstr ""
-
-#: includes/class-plugin.php:244
-msgid "tema Astra, colore principale"
-msgstr ""
-
-#. translators: %s: nome dell'opzione del tema
-#: includes/class-plugin.php:251
-#, php-format
-msgid "personalizzazione del tema (%s)"
-msgstr ""
-
 #: includes/class-admin.php:40 includes/class-admin.php:41
-#: includes/class-admin.php:266 includes/class-admin.php:270
+#: includes/class-admin.php:270 includes/class-admin.php:274
 msgid "Chiusure"
 msgstr ""
 
@@ -47,518 +27,613 @@ msgstr ""
 msgid "Impostazioni"
 msgstr ""
 
-#: includes/class-admin.php:91
+#: includes/class-admin.php:92
 msgid "Impostazioni salvate."
 msgstr ""
 
 #. translators: %d: numero di chiusure
-#: includes/class-admin.php:96
+#: includes/class-admin.php:97
 #, php-format
 msgid "%d chiusura senza date: non verrà mostrata."
 msgid_plural "%d chiusure senza date: non verranno mostrate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin.php:114 includes/class-frontend.php:151
+#: includes/class-admin.php:115 includes/class-frontend.php:161
 msgid "Chiudi"
 msgstr ""
 
-#: includes/class-admin.php:115 includes/class-admin.php:569
-#: includes/class-frontend.php:180
+#: includes/class-admin.php:116 includes/class-admin.php:620
+#: includes/class-frontend.php:198
 msgid "Ho capito"
 msgstr ""
 
-#: includes/class-admin.php:123
+#: includes/class-admin.php:124
 msgid "Eliminare questa chiusura? Diventa definitivo quando salvi."
 msgstr ""
 
-#: includes/class-admin.php:124 includes/class-admin.php:408
+#: includes/class-admin.php:125 includes/class-admin.php:412
 msgid "Nuova chiusura"
 msgstr ""
 
-#: includes/class-admin.php:125
+#: includes/class-admin.php:126
 msgid "ogni anno"
 msgstr ""
 
-#: includes/class-admin.php:126
+#: includes/class-admin.php:127
 msgid "Inserisci le date di inizio e fine."
 msgstr ""
 
-#: includes/class-admin.php:127 includes/class-admin.php:298
+#: includes/class-admin.php:128 includes/class-admin.php:302
 msgid "Modifiche non salvate"
 msgstr ""
 
-#: includes/class-admin.php:128
+#: includes/class-admin.php:129
 msgid "Scegli l'immagine dell'icona"
 msgstr ""
 
-#: includes/class-admin.php:129
+#: includes/class-admin.php:130
+msgid "avviso fisso"
+msgstr ""
+
+#: includes/class-admin.php:131
 msgid "Usa questa immagine"
 msgstr ""
 
-#: includes/class-admin.php:184
+#: includes/class-admin.php:187
 msgid "Non hai i permessi per modificare le chiusure."
 msgstr ""
 
-#: includes/class-admin.php:244 includes/class-admin.php:365
+#: includes/class-admin.php:247 includes/class-admin.php:369
 msgid "Elenco chiusure"
 msgstr ""
 
-#: includes/class-admin.php:245
+#: includes/class-admin.php:248
 msgid "Aspetto e comportamento"
 msgstr ""
 
-#: includes/class-admin.php:260
+#: includes/class-admin.php:263
 msgid "Chiuso"
 msgstr ""
 
-#: includes/class-admin.php:260 includes/class-admin.php:633
+#: includes/class-admin.php:263 includes/class-closures.php:76
+#: includes/class-closures.php:79
+msgid "Spedizioni sospese"
+msgstr ""
+
+#: includes/class-admin.php:264 includes/class-admin.php:684
 msgid "Preavviso"
 msgstr ""
 
-#: includes/class-admin.php:262
+#: includes/class-admin.php:266
 msgid "Aperto"
 msgstr ""
 
-#: includes/class-admin.php:268
+#: includes/class-admin.php:272
 msgid "Chiusure dell'attività"
 msgstr ""
 
-#: includes/class-admin.php:269
+#: includes/class-admin.php:273
 msgid ""
 "Ferie, feste, ponti e chiusure straordinarie: i visitatori le vedono in un "
-"popup leggero, con il preavviso che scegli. Funziona anche con le pagine in "
-"cache."
+"popup leggero o in un avviso sempre visibile, con il preavviso che scegli. "
+"Funziona anche con le pagine in cache."
 msgstr ""
 
-#: includes/class-admin.php:270
+#: includes/class-admin.php:274
 msgid "Attive"
 msgstr ""
 
-#: includes/class-admin.php:270
+#: includes/class-admin.php:274
 msgid "Oggi"
 msgstr ""
 
-#: includes/class-admin.php:273
+#: includes/class-admin.php:277
 msgid "Sezioni"
 msgstr ""
 
-#: includes/class-admin.php:298
+#: includes/class-admin.php:302
 msgid "Salva"
 msgstr ""
 
-#: includes/class-admin.php:366
+#: includes/class-admin.php:370
 msgid ""
-"Il popup mostra prima una chiusura in corso, altrimenti il preavviso della "
+"Il sito mostra prima una chiusura in corso, altrimenti il preavviso della "
 "più vicina. Trascina le righe o usa le frecce per riordinarle."
 msgstr ""
 
-#: includes/class-admin.php:367
+#: includes/class-admin.php:371
 msgid "Aggiungi chiusura"
 msgstr ""
 
-#: includes/class-admin.php:374
+#: includes/class-admin.php:378
 msgid "Nessuna chiusura. Aggiungi la prima: ferie estive, Natale, un ponte..."
 msgstr ""
 
-#: includes/class-admin.php:380
+#: includes/class-admin.php:384
 msgid "Segnaposto nei testi"
 msgstr ""
 
-#: includes/class-admin.php:381
+#: includes/class-admin.php:385
 msgid "Nei titoli e nei messaggi puoi usare:"
 msgstr ""
 
 #. translators: %s: link a Impostazioni → Generali
-#: includes/class-admin.php:383
+#: includes/class-admin.php:387
 #, php-format
 msgid ""
 "Le date usano il formato di WordPress (%s). Lascia un campo vuoto per usare "
 "il testo predefinito della tipologia, mostrato in grigio."
 msgstr ""
 
-#: includes/class-admin.php:383
+#: includes/class-admin.php:387
 msgid "Impostazioni → Generali"
 msgstr ""
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:405
 msgid "Nuova"
 msgstr ""
 
-#: includes/class-admin.php:406
+#: includes/class-admin.php:410
 msgid "Trascina per riordinare"
 msgstr ""
 
-#: includes/class-admin.php:410
+#: includes/class-admin.php:414
 msgid "Attiva o disattiva"
 msgstr ""
 
-#: includes/class-admin.php:410
+#: includes/class-admin.php:414
 msgid "Chiusura attiva"
 msgstr ""
 
-#: includes/class-admin.php:412
+#: includes/class-admin.php:416
 msgid "Sposta su"
 msgstr ""
 
-#: includes/class-admin.php:413
+#: includes/class-admin.php:417
 msgid "Sposta giù"
 msgstr ""
 
-#: includes/class-admin.php:414
+#: includes/class-admin.php:418
 msgid "Elimina"
 msgstr ""
 
-#: includes/class-admin.php:420
+#: includes/class-admin.php:424
 msgid "Nome interno"
 msgstr ""
 
-#: includes/class-admin.php:420
+#: includes/class-admin.php:424
 msgid "Es. \"Ferie estive\". Usato anche dal segnaposto {nome}."
 msgstr ""
 
-#: includes/class-admin.php:420
+#: includes/class-admin.php:424
 msgid "Ferie estive"
 msgstr ""
 
-#: includes/class-admin.php:425
+#: includes/class-admin.php:429
 msgid "Tipologia"
 msgstr ""
 
-#: includes/class-admin.php:425
+#: includes/class-admin.php:429
 msgid "Sceglie icona e testi predefiniti."
 msgstr ""
 
-#: includes/class-admin.php:426
+#: includes/class-admin.php:430
 msgid "Giorni di preavviso"
 msgstr ""
 
-#: includes/class-admin.php:426
+#: includes/class-admin.php:430
 msgid "Quanti giorni prima mostrare l'avviso. 0 = nessun preavviso."
 msgstr ""
 
-#: includes/class-admin.php:427
+#: includes/class-admin.php:431
 msgid "Data inizio"
 msgstr ""
 
-#: includes/class-admin.php:428
+#: includes/class-admin.php:432
 msgid "Data fine"
 msgstr ""
 
-#: includes/class-admin.php:428
+#: includes/class-admin.php:432
 msgid "Ultimo giorno di chiusura."
 msgstr ""
 
-#: includes/class-admin.php:429
+#: includes/class-admin.php:433
 msgid "Data di riapertura (facoltativa)"
 msgstr ""
 
-#: includes/class-admin.php:429
+#: includes/class-admin.php:433
 msgid "Vuota = il giorno dopo la fine."
 msgstr ""
 
-#: includes/class-admin.php:431
+#: includes/class-admin.php:436
+msgid "Dove si vede"
+msgstr ""
+
+#: includes/class-admin.php:438 includes/class-admin.php:685
+msgid "Popup"
+msgstr ""
+
+#: includes/class-admin.php:439
+msgid "Avviso fisso, sempre visibile"
+msgstr ""
+
+#: includes/class-admin.php:440
+msgid "Popup e avviso fisso"
+msgstr ""
+
+#: includes/class-admin.php:443
+msgid ""
+"L'avviso fisso resta sulla pagina per tutto il periodo. Posizione e colore "
+"si scelgono in Aspetto e comportamento."
+msgstr ""
+
+#: includes/class-admin.php:447
 msgid "Ricorrenza annuale"
 msgstr ""
 
-#: includes/class-admin.php:431
+#: includes/class-admin.php:447
 msgid ""
 "Vale ogni anno: contano solo giorno e mese, anche a cavallo d'anno (es. "
 "24/12 → 06/01). Con la tipologia Pasqua le date seguono la Pasqua di ogni "
 "anno."
 msgstr ""
 
-#: includes/class-admin.php:437
+#: includes/class-admin.php:453
 msgid "Fase \"preavviso\""
 msgstr ""
 
-#: includes/class-admin.php:438
+#: includes/class-admin.php:454
 msgid "Fase \"in corso\""
 msgstr ""
 
-#: includes/class-admin.php:441
+#: includes/class-admin.php:457
 msgid "Titolo"
 msgstr ""
 
-#: includes/class-admin.php:444
+#: includes/class-admin.php:460
 msgid "Messaggio"
 msgstr ""
 
-#: includes/class-admin.php:450 includes/class-admin.php:632
+#: includes/class-admin.php:466 includes/class-admin.php:683
 msgid "Anteprima"
 msgstr ""
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:493
 msgid "Icona"
 msgstr ""
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:493
 msgid ""
 "Quella della tipologia, un'altra della libreria, un'immagine tua o nessuna."
 msgstr ""
 
-#: includes/class-admin.php:478
+#: includes/class-admin.php:494
 msgid "Della tipologia"
 msgstr ""
 
-#: includes/class-admin.php:478
+#: includes/class-admin.php:494
 msgid "Auto"
 msgstr ""
 
-#: includes/class-admin.php:479
+#: includes/class-admin.php:495
 msgid "Nessuna icona"
 msgstr ""
 
-#: includes/class-admin.php:479
+#: includes/class-admin.php:495
 msgid "Nessuna"
 msgstr ""
 
-#: includes/class-admin.php:483
+#: includes/class-admin.php:499
 msgid "Immagine dalla libreria media"
 msgstr ""
 
-#: includes/class-admin.php:483
+#: includes/class-admin.php:499
 msgid "Immagine"
 msgstr ""
 
-#: includes/class-admin.php:486
+#: includes/class-admin.php:502
 msgid "Scegli o carica l'immagine"
 msgstr ""
 
-#: includes/class-admin.php:486
+#: includes/class-admin.php:502
 msgid "Meglio quadrata (PNG o JPG): nel popup si vede di circa 40 × 40 px."
 msgstr ""
 
-#: includes/class-admin.php:498
+#: includes/class-admin.php:514
 msgid "Layout"
 msgstr ""
 
-#: includes/class-admin.php:500
+#: includes/class-admin.php:516
 msgid "Modale centrato"
 msgstr ""
 
-#: includes/class-admin.php:500
+#: includes/class-admin.php:516
 msgid "Su mobile diventa un pannello dal basso."
 msgstr ""
 
-#: includes/class-admin.php:501
+#: includes/class-admin.php:517
 msgid "Barra in alto"
 msgstr ""
 
-#: includes/class-admin.php:501 includes/class-admin.php:502
+#: includes/class-admin.php:517 includes/class-admin.php:518
 msgid "Non copre la pagina."
 msgstr ""
 
-#: includes/class-admin.php:502
+#: includes/class-admin.php:518
 msgid "Barra in basso"
 msgstr ""
 
-#: includes/class-admin.php:503
+#: includes/class-admin.php:519
 msgid "Card nell'angolo"
 msgstr ""
 
-#: includes/class-admin.php:503
+#: includes/class-admin.php:519
 msgid "In basso a destra, discreta."
 msgstr ""
 
-#: includes/class-admin.php:518
+#: includes/class-admin.php:534
 msgid "Colori, forma e icone"
 msgstr ""
 
 #. translators: 1: colore esadecimale, 2: da dove viene
-#: includes/class-admin.php:522
+#: includes/class-admin.php:538
 #, php-format
 msgid "Colore trovato: %1$s, da %2$s."
 msgstr ""
 
-#: includes/class-admin.php:524
+#: includes/class-admin.php:540
 msgid ""
 "Non ho trovato un colore principale in Elementor o nel tema: finché non c'è, "
 "il popup usa il colore scelto qui sotto."
 msgstr ""
 
-#: includes/class-admin.php:527
+#: includes/class-admin.php:543
 msgid "Usa il colore principale del sito"
 msgstr ""
 
-#: includes/class-admin.php:527
+#: includes/class-admin.php:543
 msgid ""
 "Lo prende dai colori globali di Elementor o dal tema, e segue le loro "
 "modifiche. Disattivalo per scegliere un colore diverso."
 msgstr ""
 
-#: includes/class-admin.php:531
+#: includes/class-admin.php:547
 msgid "Colore principale (personalizzato)"
 msgstr ""
 
-#: includes/class-admin.php:532
+#: includes/class-admin.php:548
 msgid "Colore del testo"
 msgstr ""
 
-#: includes/class-admin.php:533
+#: includes/class-admin.php:549
 msgid "Colore di sfondo"
 msgstr ""
 
-#: includes/class-admin.php:539
+#: includes/class-admin.php:555
 msgid "Arrotondamento degli angoli"
 msgstr ""
 
-#: includes/class-admin.php:541
-msgid "Mostra l'icona nel popup"
+#: includes/class-admin.php:557
+msgid "Mostra l'icona nel popup e nell'avviso fisso"
 msgstr ""
 
-#: includes/class-admin.php:541
+#: includes/class-admin.php:557
 msgid ""
 "Spento: nessuna icona per nessuna chiusura. Acceso: ogni chiusura usa "
 "l'icona scelta nell'Elenco chiusure (della tipologia, un'altra, un'immagine "
 "o nessuna)."
 msgstr ""
 
-#: includes/class-admin.php:545
+#: includes/class-admin.php:561
 msgid "Colore delle icone"
 msgstr ""
 
-#: includes/class-admin.php:547
+#: includes/class-admin.php:563 includes/class-admin.php:606
 msgid "Automatico (colore principale)"
 msgstr ""
 
-#: includes/class-admin.php:548
+#: includes/class-admin.php:564 includes/class-admin.php:607
 msgid "Personalizzato"
 msgstr ""
 
-#: includes/class-admin.php:551
+#: includes/class-admin.php:567
 msgid ""
 "Automatico: se il colore principale si legge poco sullo sfondo usa il colore "
 "del testo."
 msgstr ""
 
-#: includes/class-admin.php:554
+#: includes/class-admin.php:570
 msgid "Colore dell'icona"
 msgstr ""
 
-#: includes/class-admin.php:557
+#: includes/class-admin.php:573
 msgid "Sfondo dell'icona"
 msgstr ""
 
-#: includes/class-admin.php:559
+#: includes/class-admin.php:575
 msgid "Riquadro colorato"
 msgstr ""
 
-#: includes/class-admin.php:560
+#: includes/class-admin.php:576
 msgid "Nessuno"
 msgstr ""
 
-#: includes/class-admin.php:563
+#: includes/class-admin.php:579
 msgid "Il riquadro è una tinta leggera del colore dell'icona."
 msgstr ""
 
-#: includes/class-admin.php:568
-msgid "Pulsanti"
+#: includes/class-admin.php:584 includes/class-admin.php:685
+msgid "Avviso fisso"
 msgstr ""
 
-#: includes/class-admin.php:569
-msgid "Testo del pulsante di chiusura"
+#: includes/class-admin.php:584
+msgid ""
+"Per le chiusure con \"Avviso fisso\" nell'Elenco chiusure. Resta visibile "
+"anche scorrendo la pagina e non copre l'header del sito."
 msgstr ""
 
-#: includes/class-admin.php:570
-msgid "Pulsante CTA: testo (facoltativo)"
+#: includes/class-admin.php:586
+msgid "In cima alla pagina"
 msgstr ""
 
-#: includes/class-admin.php:570
-msgid "Contattaci"
-msgstr ""
-
-#: includes/class-admin.php:571
-msgid "Pulsante CTA: link"
-msgstr ""
-
-#: includes/class-admin.php:571
-msgid "Pagina, mailto: o tel:. Il pulsante appare solo con testo e link."
-msgstr ""
-
-#: includes/class-admin.php:575
-msgid "Comportamento"
-msgstr ""
-
-#: includes/class-admin.php:578
-msgid "Frequenza"
-msgstr ""
-
-#: includes/class-admin.php:580
-msgid "Una volta per sessione"
-msgstr ""
-
-#: includes/class-admin.php:581
-msgid "Una volta al giorno"
-msgstr ""
-
-#: includes/class-admin.php:582
-msgid "A ogni pagina"
-msgstr ""
-
-#: includes/class-admin.php:585
-msgid "Preavviso e chiusura in corso contano separatamente."
+#: includes/class-admin.php:586
+msgid "Sopra l'header."
 msgstr ""
 
 #: includes/class-admin.php:587
-msgid "Ritardo di apparizione (secondi)"
+msgid "Sotto l'header"
 msgstr ""
 
-#: includes/class-admin.php:590
-msgid "Dispositivi"
+#: includes/class-admin.php:587
+msgid "Tra il menu e il contenuto."
 msgstr ""
 
-#: includes/class-admin.php:592
-msgid "Tutti"
+#: includes/class-admin.php:588
+msgid "In fondo allo schermo"
 msgstr ""
 
-#: includes/class-admin.php:593
-msgid "Solo desktop"
+#: includes/class-admin.php:588
+msgid "Barra in basso."
 msgstr ""
 
-#: includes/class-admin.php:594
-msgid "Solo mobile"
+#: includes/class-admin.php:589
+msgid "Riquadro nell'angolo"
 msgstr ""
 
-#: includes/class-admin.php:597
-msgid "Mobile = schermo fino a 767 px."
-msgstr ""
-
-#: includes/class-admin.php:601
-msgid "Pagine"
-msgstr ""
-
-#: includes/class-admin.php:603
-msgid "Tutto il sito"
+#: includes/class-admin.php:589
+msgid "In basso a destra; sul telefono è una barra."
 msgstr ""
 
 #: includes/class-admin.php:604
+msgid "Colore della barra"
+msgstr ""
+
+#: includes/class-admin.php:610
+msgid "Il testo diventa bianco o nero da solo, per restare leggibile."
+msgstr ""
+
+#: includes/class-admin.php:613
+msgid "Sfondo della barra"
+msgstr ""
+
+#: includes/class-admin.php:615
+msgid "Il visitatore può chiuderlo"
+msgstr ""
+
+#: includes/class-admin.php:615
+msgid ""
+"Spento: l'avviso resta sempre visibile. Acceso: appare una × e, se chiuso, "
+"torna alla visita successiva."
+msgstr ""
+
+#: includes/class-admin.php:619
+msgid "Pulsanti"
+msgstr ""
+
+#: includes/class-admin.php:620
+msgid "Testo del pulsante di chiusura"
+msgstr ""
+
+#: includes/class-admin.php:621
+msgid "Pulsante CTA: testo (facoltativo)"
+msgstr ""
+
+#: includes/class-admin.php:621
+msgid "Contattaci"
+msgstr ""
+
+#: includes/class-admin.php:622
+msgid "Pulsante CTA: link"
+msgstr ""
+
+#: includes/class-admin.php:622
+msgid "Pagina, mailto: o tel:. Il pulsante appare solo con testo e link."
+msgstr ""
+
+#: includes/class-admin.php:626
+msgid "Comportamento"
+msgstr ""
+
+#: includes/class-admin.php:629
+msgid "Frequenza"
+msgstr ""
+
+#: includes/class-admin.php:631
+msgid "Una volta per sessione"
+msgstr ""
+
+#: includes/class-admin.php:632
+msgid "Una volta al giorno"
+msgstr ""
+
+#: includes/class-admin.php:633
+msgid "A ogni pagina"
+msgstr ""
+
+#: includes/class-admin.php:636
+msgid "Preavviso e chiusura in corso contano separatamente."
+msgstr ""
+
+#: includes/class-admin.php:638
+msgid "Ritardo di apparizione (secondi)"
+msgstr ""
+
+#: includes/class-admin.php:641
+msgid "Dispositivi"
+msgstr ""
+
+#: includes/class-admin.php:643
+msgid "Tutti"
+msgstr ""
+
+#: includes/class-admin.php:644
+msgid "Solo desktop"
+msgstr ""
+
+#: includes/class-admin.php:645
+msgid "Solo mobile"
+msgstr ""
+
+#: includes/class-admin.php:648
+msgid "Mobile = schermo fino a 767 px."
+msgstr ""
+
+#: includes/class-admin.php:652
+msgid "Pagine"
+msgstr ""
+
+#: includes/class-admin.php:654
+msgid "Tutto il sito"
+msgstr ""
+
+#: includes/class-admin.php:655
 msgid "Solo la homepage"
 msgstr ""
 
-#: includes/class-admin.php:605
+#: includes/class-admin.php:656
 msgid "Solo le pagine indicate"
 msgstr ""
 
-#: includes/class-admin.php:606
+#: includes/class-admin.php:657
 msgid "Tutte tranne le pagine indicate"
 msgstr ""
 
-#: includes/class-admin.php:613
+#: includes/class-admin.php:664
 msgid "ID delle pagine"
 msgstr ""
 
-#: includes/class-admin.php:613
+#: includes/class-admin.php:664
 msgid ""
 "Separati da virgola, es. 12, 345. L'ID si legge nell'indirizzo di modifica "
 "della pagina (post=12)."
 msgstr ""
 
-#: includes/class-admin.php:617
+#: includes/class-admin.php:668
 msgid "Dati strutturati per Google"
 msgstr ""
 
-#: includes/class-admin.php:618
+#: includes/class-admin.php:669
 msgid ""
 "Aggiunge alla homepage un JSON-LD con gli orari speciali "
 "(specialOpeningHoursSpecification) per le chiusure dei prossimi 12 mesi. Se "
@@ -566,44 +641,48 @@ msgid ""
 "si contraddicano."
 msgstr ""
 
-#: includes/class-admin.php:619
+#: includes/class-admin.php:670
 msgid "Pubblica le chiusure nei dati strutturati"
 msgstr ""
 
-#: includes/class-admin.php:621
+#: includes/class-admin.php:672
 msgid "Nome dell'attività"
 msgstr ""
 
-#: includes/class-admin.php:622
+#: includes/class-admin.php:673
 msgid "Tipo Schema.org"
 msgstr ""
 
-#: includes/class-admin.php:622
+#: includes/class-admin.php:673
 msgid ""
 "LocalBusiness va bene per tutti; più preciso: Restaurant, Store, "
 "MedicalBusiness..."
 msgstr ""
 
-#: includes/class-admin.php:633
+#: includes/class-admin.php:684
 msgid "Fase"
 msgstr ""
 
-#: includes/class-admin.php:633
+#: includes/class-admin.php:684
 msgid "In corso"
 msgstr ""
 
-#: includes/class-admin.php:634
+#: includes/class-admin.php:685
+msgid "Cosa mostrare"
+msgstr ""
+
+#: includes/class-admin.php:686
 msgid "Chiusura da mostrare"
 msgstr ""
 
-#: includes/class-admin.php:636
+#: includes/class-admin.php:688
 msgid "Prova a tutto schermo"
 msgstr ""
 
-#: includes/class-admin.php:637
+#: includes/class-admin.php:689
 msgid ""
-"L'anteprima si aggiorna mentre modifichi. \"Prova a tutto schermo\" apre il "
-"popup vero in questa pagina: provalo anche con Tab ed Esc."
+"L'anteprima si aggiorna mentre modifichi. \"Prova a tutto schermo\" lo apre "
+"davvero in questa pagina: il popup provalo anche con Tab ed Esc."
 msgstr ""
 
 #: includes/class-closures.php:32
@@ -678,7 +757,7 @@ msgstr ""
 msgid "Siamo chiusi per le festività pasquali: riapriamo il {riapertura}."
 msgstr ""
 
-#: includes/class-closures.php:59 includes/class-closures.php:103
+#: includes/class-closures.php:59 includes/class-closures.php:122
 msgid "Ponte"
 msgstr ""
 
@@ -719,104 +798,161 @@ msgstr ""
 msgid "Siamo temporaneamente chiusi: riapriamo il {riapertura}."
 msgstr ""
 
-#: includes/class-closures.php:91
+#: includes/class-closures.php:77
+msgid "Avviso spedizioni"
+msgstr ""
+
+#: includes/class-closures.php:78
+msgid ""
+"Dal {inizio} al {fine} non verranno effettuate spedizioni. Riprendono il "
+"{riapertura}."
+msgstr ""
+
+#: includes/class-closures.php:80
+msgid ""
+"Fino al {fine} non verranno effettuate spedizioni. Riprendono il "
+"{riapertura}."
+msgstr ""
+
+#: includes/class-closures.php:81
+msgid ""
+"Il {inizio} non verranno effettuate spedizioni. Riprendono il {riapertura}."
+msgstr ""
+
+#: includes/class-closures.php:110
 msgid "Sole"
 msgstr ""
 
-#: includes/class-closures.php:92
+#: includes/class-closures.php:111
 msgid "Ombrellone"
 msgstr ""
 
-#: includes/class-closures.php:93
+#: includes/class-closures.php:112
 msgid "Viaggio"
 msgstr ""
 
-#: includes/class-closures.php:94
+#: includes/class-closures.php:113
 msgid "Foglia"
 msgstr ""
 
-#: includes/class-closures.php:95
+#: includes/class-closures.php:114
 msgid "Fiocco di neve"
 msgstr ""
 
-#: includes/class-closures.php:96
+#: includes/class-closures.php:115
 msgid "Albero di Natale"
 msgstr ""
 
-#: includes/class-closures.php:97
+#: includes/class-closures.php:116
 msgid "Regalo"
 msgstr ""
 
-#: includes/class-closures.php:98
+#: includes/class-closures.php:117
 msgid "Stella"
 msgstr ""
 
-#: includes/class-closures.php:99
+#: includes/class-closures.php:118
 msgid "Uovo"
 msgstr ""
 
-#: includes/class-closures.php:100
+#: includes/class-closures.php:119
 msgid "Fiore"
 msgstr ""
 
-#: includes/class-closures.php:101
+#: includes/class-closures.php:120
 msgid "Festa"
 msgstr ""
 
-#: includes/class-closures.php:102
+#: includes/class-closures.php:121
 msgid "Cuore"
 msgstr ""
 
-#: includes/class-closures.php:104
+#: includes/class-closures.php:123
 msgid "Calendario"
 msgstr ""
 
-#: includes/class-closures.php:105
+#: includes/class-closures.php:124
 msgid "Orologio"
 msgstr ""
 
-#: includes/class-closures.php:106
+#: includes/class-closures.php:125
 msgid "Negozio"
 msgstr ""
 
-#: includes/class-closures.php:107
+#: includes/class-closures.php:126
+msgid "Spedizioni"
+msgstr ""
+
+#: includes/class-closures.php:127
 msgid "Manutenzione"
 msgstr ""
 
-#: includes/class-closures.php:108
+#: includes/class-closures.php:128
 msgid "Avviso"
 msgstr ""
 
-#: includes/class-closures.php:109
+#: includes/class-closures.php:129
 msgid "Informazione"
 msgstr ""
 
-#: includes/class-closures.php:498
+#: includes/class-closures.php:520
 msgid "Date mancanti"
 msgstr ""
 
-#: includes/class-closures.php:501
+#: includes/class-closures.php:523
 msgid "Disattivata"
 msgstr ""
 
+#. translators: %s: data in cui riprendono le spedizioni
+#: includes/class-closures.php:530
+#, php-format
+msgid "In corso · riprendono il %s"
+msgstr ""
+
 #. translators: %s: data di riapertura
-#: includes/class-closures.php:507
+#: includes/class-closures.php:533
 #, php-format
 msgid "In corso · riapre il %s"
 msgstr ""
 
 #. translators: %s: data di inizio
-#: includes/class-closures.php:511
+#: includes/class-closures.php:538
+#, php-format
+msgid "Preavviso in corso · dal %s"
+msgstr ""
+
+#. translators: %s: data di inizio
+#: includes/class-closures.php:541
 #, php-format
 msgid "Preavviso in corso · chiude il %s"
 msgstr ""
 
 #. translators: 1: data di inizio, 2: data di fine
-#: includes/class-closures.php:517
+#: includes/class-closures.php:547
 #, php-format
 msgid "Prossima: %1$s – %2$s"
 msgstr ""
 
-#: includes/class-closures.php:520
+#: includes/class-closures.php:550
 msgid "Conclusa"
+msgstr ""
+
+#: includes/class-plugin.php:222
+msgid "Elementor, colore Primario del kit"
+msgstr ""
+
+#. translators: %s: slug del colore
+#: includes/class-plugin.php:240
+#, php-format
+msgid "tavolozza del tema (%s)"
+msgstr ""
+
+#: includes/class-plugin.php:252
+msgid "tema Astra, colore principale"
+msgstr ""
+
+#. translators: %s: nome dell'opzione del tema
+#: includes/class-plugin.php:259
+#, php-format
+msgid "personalizzazione del tema (%s)"
 msgstr ""

@@ -71,6 +71,15 @@ final class LU3G_Chiusure_Closures {
 				'active_message' => __( 'Siamo temporaneamente chiusi: riapriamo il {riapertura}.', 'lu3g-chiusure' ),
 				'one_day'        => $one,
 			),
+			// L'attività resta aperta: niente dati strutturati di chiusura (vedi is_closed()).
+			'shipping'  => array(
+				'label'          => __( 'Spedizioni sospese', 'lu3g-chiusure' ),
+				'notice_title'   => __( 'Avviso spedizioni', 'lu3g-chiusure' ),
+				'notice_message' => __( 'Dal {inizio} al {fine} non verranno effettuate spedizioni. Riprendono il {riapertura}.', 'lu3g-chiusure' ),
+				'active_title'   => __( 'Spedizioni sospese', 'lu3g-chiusure' ),
+				'active_message' => __( 'Fino al {fine} non verranno effettuate spedizioni. Riprendono il {riapertura}.', 'lu3g-chiusure' ),
+				'one_day'        => __( 'Il {inizio} non verranno effettuate spedizioni. Riprendono il {riapertura}.', 'lu3g-chiusure' ),
+			),
 		);
 	}
 
@@ -81,7 +90,17 @@ final class LU3G_Chiusure_Closures {
 		'easter'    => 'egg',
 		'bridge'    => 'bridge',
 		'extra'     => 'calendar-x',
+		'shipping'  => 'truck',
 	);
+
+	/**
+	 * La chiusura riguarda l'attività (true) o solo un servizio, come le spedizioni (false).
+	 *
+	 * @param array $c Chiusura.
+	 */
+	public static function is_closed( array $c ): bool {
+		return 'shipping' !== $c['type'];
+	}
 
 	/**
 	 * Libreria di icone (disegnate per il plugin, 24×24, solo tratto): chiave => [ nome, contenuto SVG ].
@@ -104,6 +123,7 @@ final class LU3G_Chiusure_Closures {
 			'calendar-x' => array( __( 'Calendario', 'lu3g-chiusure' ), '<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M10 13l4 4M14 13l-4 4"/>' ),
 			'clock'      => array( __( 'Orologio', 'lu3g-chiusure' ), '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>' ),
 			'store'      => array( __( 'Negozio', 'lu3g-chiusure' ), '<path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18"/><path d="M9.5 20v-6h5v6"/>' ),
+			'truck'      => array( __( 'Spedizioni', 'lu3g-chiusure' ), '<path d="M2 5.5h12v11H9.5M4.5 16.5H2v-11M14 9h4l4 4v3.5h-2.5M14.5 16.5H14"/><circle cx="7" cy="17" r="2.3"/><circle cx="17" cy="17" r="2.3"/>' ),
 			'wrench'     => array( __( 'Manutenzione', 'lu3g-chiusure' ), '<path d="M15 3.5a5 5 0 0 0-4.6 6.9l-6.9 6.9a2 2 0 0 0 2.8 2.8l6.9-6.9A5 5 0 0 0 20.5 9l-3 1-2.5-2.5 1-3z"/>' ),
 			'alert'      => array( __( 'Avviso', 'lu3g-chiusure' ), '<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/>' ),
 			'info'       => array( __( 'Informazione', 'lu3g-chiusure' ), '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>' ),
@@ -157,6 +177,7 @@ final class LU3G_Chiusure_Closures {
 			'enabled'        => true,
 			'name'           => '',
 			'type'           => 'summer',
+			'show'           => 'popup', // popup | bar (avviso fisso) | both.
 			'icon'           => '',  // '' = della tipologia | 'none' | 'image' | chiave della libreria.
 			'icon_image'     => 0,   // ID dell'allegato quando icon = 'image'.
 			'start'          => '',
@@ -213,6 +234,7 @@ final class LU3G_Chiusure_Closures {
 		$c['recurring'] = ! empty( $in['recurring'] );
 		$c['name']      = sanitize_text_field( $in['name'] ?? '' );
 		$c['type']      = LU3G_Chiusure_Plugin::choice( $in['type'] ?? '', array_keys( self::types() ), 'summer' );
+		$c['show']      = LU3G_Chiusure_Plugin::choice( $in['show'] ?? '', array( 'popup', 'bar', 'both' ), 'popup' );
 		$icon           = sanitize_key( (string) ( $in['icon'] ?? '' ) );
 		$c['icon']      = in_array( $icon, array( 'none', 'image' ), true ) || isset( self::icon_library()[ $icon ] ) ? $icon : '';
 		$c['icon_image'] = absint( $in['icon_image'] ?? 0 );
@@ -503,10 +525,18 @@ final class LU3G_Chiusure_Closures {
 		foreach ( $occ as $o ) {
 			$ph = self::phase( $c, $o, $today );
 			if ( 'active' === $ph ) {
+				if ( ! self::is_closed( $c ) ) {
+					/* translators: %s: data in cui riprendono le spedizioni */
+					return array( 'active', sprintf( __( 'In corso · riprendono il %s', 'lu3g-chiusure' ), self::format( $o['r'] ) ) );
+				}
 				/* translators: %s: data di riapertura */
 				return array( 'active', sprintf( __( 'In corso · riapre il %s', 'lu3g-chiusure' ), self::format( $o['r'] ) ) );
 			}
 			if ( 'notice' === $ph ) {
+				if ( ! self::is_closed( $c ) ) {
+					/* translators: %s: data di inizio */
+					return array( 'notice', sprintf( __( 'Preavviso in corso · dal %s', 'lu3g-chiusure' ), self::format( $o['s'] ) ) );
+				}
 				/* translators: %s: data di inizio */
 				return array( 'notice', sprintf( __( 'Preavviso in corso · chiude il %s', 'lu3g-chiusure' ), self::format( $o['s'] ) ) );
 			}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+- Avviso fisso: per ogni chiusura si sceglie "Dove si vede" (popup, avviso fisso sempre visibile, tutti e due).
+  Posizione in Aspetto e comportamento: in cima alla pagina, sotto l'header, in fondo allo schermo, riquadro nell'angolo.
+  La barra si fa spazio nella pagina e, scorrendo, si ferma sotto l'eventuale header fisso del tema.
+- Colore della barra automatico (colore principale) o personalizzato, con testo bianco o nero sempre leggibile;
+  facoltativo il pulsante per chiuderla.
+- Nuova tipologia "Spedizioni sospese" con icona e testi propri: non entra nei dati strutturati di chiusura.
+
 ## 1.2.0
 - Colore delle icone: automatico (come prima) o personalizzato con il selettore colore; il riquadro dietro l'icona
   diventa una tinta del colore scelto.

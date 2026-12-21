@@ -36,21 +36,30 @@ final class LU3G_Chiusure_Frontend {
 			return;
 		}
 		// Almeno una chiusura attiva in preavviso o in corso nei prossimi 12 mesi.
-		if ( ! LU3G_Chiusure_Closures::upcoming( LU3G_Chiusure_Closures::today(), 365, true ) ) {
+		$list = LU3G_Chiusure_Closures::upcoming( LU3G_Chiusure_Closures::today(), 365, true );
+		if ( ! $list ) {
 			return;
 		}
 		$debug = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG;
 		wp_enqueue_style( 'lu3g-chiusure', LU3G_CHIUSURE_URL . 'assets/css/popup.css', array(), LU3G_CHIUSURE_VERSION );
+		$args = array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		);
 		wp_enqueue_script(
 			'lu3g-chiusure',
 			LU3G_CHIUSURE_URL . 'assets/js/' . ( $debug ? 'popup.js' : 'popup.min.js' ),
 			array(),
 			LU3G_CHIUSURE_VERSION,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
+			$args
 		);
+		// Avviso fisso: file in più solo se almeno una di queste chiusure lo usa.
+		foreach ( $list as $item ) {
+			if ( 'popup' !== $item['closure']['show'] ) {
+				wp_enqueue_script( 'lu3g-chiusure-bar', LU3G_CHIUSURE_URL . 'assets/js/' . ( $debug ? 'bar.js' : 'bar.min.js' ), array( 'lu3g-chiusure' ), LU3G_CHIUSURE_VERSION, $args );
+				break;
+			}
+		}
 		self::$enqueued = true;
 	}
 
@@ -62,7 +71,7 @@ final class LU3G_Chiusure_Frontend {
 	 * @param string $handle Handle.
 	 */
 	public static function script_tag( $tag, $handle ) {
-		if ( 'lu3g-chiusure' === $handle && false === strpos( $tag, 'nowprocket' ) ) {
+		if ( in_array( $handle, array( 'lu3g-chiusure', 'lu3g-chiusure-bar' ), true ) && false === strpos( $tag, 'nowprocket' ) ) {
 			$tag = str_replace( '<script ', '<script nowprocket data-no-optimize="1" data-no-defer="1" data-cfasync="false" ', $tag );
 		}
 		return $tag;
@@ -129,6 +138,7 @@ final class LU3G_Chiusure_Frontend {
 			$closures[] = array(
 				'id'     => $c['id'],
 				'type'   => $c['type'],
+				'show'   => $c['show'],   // popup | bar | both.
 				'icon'   => $ic['key'],   // Chiave in "icons" ('' = nessuna icona SVG).
 				'img'    => $ic['img'],   // Immagine della libreria media ('' = nessuna): decorativa, alt vuoto.
 				'notice' => (int) $c['notice_days'],
@@ -164,8 +174,16 @@ final class LU3G_Chiusure_Frontend {
 	public static function public_settings( array $s ): array {
 		$close   = LU3G_Chiusure_Plugin::translate( (string) $s['close_text'], 'close_text' );
 		$primary = LU3G_Chiusure_Plugin::primary_color( $s ); // Colore del sito in modalità automatica.
+		$bar_bg  = 'custom' === $s['bar_mode'] ? (string) $s['bar_bg'] : $primary;
 		return array(
 			'layout'    => $s['layout'],
+			// Avviso fisso: il testo è bianco o nero secondo lo sfondo, così si legge sempre.
+			'bar'       => array(
+				'pos'   => $s['bar_pos'],
+				'bg'    => $bar_bg,
+				'text'  => self::contrast( $bar_bg ),
+				'close' => ! empty( $s['bar_close'] ),
+			),
 			'primary'   => $primary,
 			'onPrimary' => self::contrast( $primary ),
 			// Icona: colore scelto, oppure (automatico) il principale se si legge sullo sfondo (contrasto ≥ 3:1), altrimenti

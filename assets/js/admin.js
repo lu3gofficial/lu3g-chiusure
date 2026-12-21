@@ -119,11 +119,24 @@
 		return ( Math.max( x, y ) + 0.05 ) / ( Math.min( x, y ) + 0.05 );
 	};
 
-	/** Apre il popup vero a tutto schermo (anteprima): i link non portano via dalla pagina. */
-	const openReal = ( D, p ) => {
+	const closeReal = () => {
 		$$( '.lu3g-ch:not(.lu3g-ch--preview)' ).forEach( ( el ) => el.remove() );
-		const root = P.render( D, p );
-		$$( 'a', root ).forEach( ( a ) => a.addEventListener( 'click', ( e ) => e.preventDefault() ) );
+		$$( '.lu3g-chb:not(.lu3g-chb--preview) .lu3g-chb-x' ).forEach( ( x ) => x.click() );
+	};
+
+	/** Apre popup e/o avviso fisso veri a tutto schermo (anteprima): i link non portano via dalla pagina. */
+	const openReal = ( D, p ) => {
+		closeReal();
+		const noLinks = ( root ) => $$( 'a', root ).forEach( ( a ) => a.addEventListener( 'click', ( e ) => e.preventDefault() ) );
+		if ( 'popup' !== p.c.show ) {
+			// Avviso fisso: qui sempre con la × per toglierlo; "sotto l'header" si vede in cima (il pannello non ha l'header del sito).
+			const B = D.settings.bar;
+			const bar = Object.assign( {}, B, { close: true, pos: 'header' === B.pos ? 'top' : B.pos } );
+			noLinks( P.bar( Object.assign( {}, D, { settings: Object.assign( {}, D.settings, { bar } ) } ), p ) );
+		}
+		if ( 'bar' !== p.c.show ) {
+			noLinks( P.render( D, p ) );
+		}
 	};
 
 	/* ------------------------------------------------------------ modifiche non salvate */
@@ -268,6 +281,9 @@
 			if ( p ) {
 				sum += ' · ' + fmt( p.s ) + ( p.e !== p.s ? ' → ' + fmt( p.e ) : '' );
 			}
+			if ( 'popup' !== val( row, 'show' ) ) {
+				sum += ' · ' + cfg.i18n.bar;
+			}
 			if ( val( row, 'recurring' ) ) {
 				sum += ' · ' + cfg.i18n.everyYear;
 			}
@@ -358,6 +374,10 @@
 		list.addEventListener( 'change', ( e ) => {
 			const row = e.target.closest( '[data-row]' );
 			if ( row ) {
+				// Riga nuova con le spedizioni sospese: di solito serve l'avviso sempre visibile.
+				if ( e.target.matches( '[data-f="type"]' ) && 'shipping' === e.target.value && row.classList.contains( 'is-new' ) && 'popup' === val( row, 'show' ) ) {
+					f( row, 'show' ).value = 'bar';
+				}
 				refreshRow( row );
 				// "Immagine" scelta senza ancora un'immagine: apre subito la libreria media.
 				if ( e.target.matches( '[data-f="icon"][value="image"]' ) && ! +f( row, 'icon_image' ).value ) {
@@ -423,6 +443,7 @@
 			const c = {
 				id: 'preview',
 				type,
+				show: val( row, 'show' ),
 				icon: ic.key,
 				img: ic.img,
 				notice: +val( row, 'notice_days' ) || 0,
@@ -469,13 +490,14 @@
 		const g = ( n ) => $( '[name="settings[' + n + ']"]', form );
 		const pickSel = $( '[data-preview-pick]', page );
 		let phase = 'notice';
+		let what = 'popup'; // Cosa mostra l'anteprima: popup | bar.
 
 		// Chiusure salvate; senza nessuna, un esempio estivo tra 10 giorni.
 		let items = cfg.preview || [];
 		if ( ! items.length ) {
 			const t = cfg.types.summer;
 			const s = todayLocal() + 10;
-			items = [ { id: 'sample', type: 'summer', icon: 'sun', img: '', notice: 7, name: t.label, nt: t.notice_title, nm: t.notice_message, at: t.active_title, am: t.active_message, occ: [ { s, e: s + 20, fs: fmt( s ), fe: fmt( s + 20 ), fr: fmt( s + 21 ) } ] } ];
+			items = [ { id: 'sample', type: 'summer', show: 'popup', icon: 'sun', img: '', notice: 7, name: t.label, nt: t.notice_title, nm: t.notice_message, at: t.active_title, am: t.active_message, occ: [ { s, e: s + 20, fs: fmt( s ), fe: fmt( s + 20 ), fr: fmt( s + 21 ) } ] } ];
 		}
 		items.forEach( ( c, i ) => {
 			const o = document.createElement( 'option' );
@@ -496,8 +518,15 @@
 			const url = g( 'cta_url' ).value.trim();
 			const text = hex( g( 'text' ).value, s.text );
 			const bg = hex( g( 'bg' ).value, s.bg );
+			const barBg = 'custom' === g( 'bar_mode' ).value ? hex( g( 'bar_bg' ).value, '#b91c1c' ) : primary;
 			return Object.assign( {}, s, {
 				layout,
+				bar: {
+					pos: ( $( '[name="settings[bar_pos]"]:checked', form ) || {} ).value || 'top',
+					bg: barBg,
+					text: contrast( barBg ),
+					close: g( 'bar_close' ).checked,
+				},
 				primary,
 				onPrimary: contrast( primary ),
 				accent: iconCustom() ? iconColor() : ( ratio( primary, bg ) >= 3 ? primary : text ),
@@ -513,7 +542,7 @@
 			} );
 		};
 		const data = () => {
-			const c = items[ +pickSel.value || 0 ];
+			const c = Object.assign( {}, items[ +pickSel.value || 0 ], { show: what } );
 			return { D: { settings: live(), icons: cfg.icons, i18n: { close: cfg.closeLabel } }, p: { c, o: c.occ[ 0 ], ph: phase } };
 		};
 
@@ -521,9 +550,9 @@
 		const update = () => {
 			clearTimeout( timer );
 			timer = setTimeout( () => {
-				$$( '.lu3g-ch', screen ).forEach( ( el ) => el.remove() );
+				$$( '.lu3g-ch,.lu3g-chb-slot', screen ).forEach( ( el ) => el.remove() );
 				const x = data();
-				P.render( x.D, x.p, screen );
+				( 'bar' === what ? P.bar : P.render )( x.D, x.p, screen );
 				$( '[data-radius-out]', page ).textContent = g( 'radius' ).value + ' px';
 			}, 60 );
 		};
@@ -533,6 +562,26 @@
 		form.addEventListener( 'input', update );
 		form.addEventListener( 'change', update );
 		pickSel.addEventListener( 'change', update );
+		const setWhat = ( v ) => {
+			what = v;
+			$$( '[data-what]', page ).forEach( ( x ) => {
+				x.classList.toggle( 'is-active', x.getAttribute( 'data-what' ) === v );
+				x.setAttribute( 'aria-pressed', x.getAttribute( 'data-what' ) === v ? 'true' : 'false' );
+			} );
+			update();
+		};
+		$$( '[data-what]', page ).forEach( ( b ) => b.addEventListener( 'click', () => setWhat( b.getAttribute( 'data-what' ) ) ) );
+		// Modificando l'avviso fisso l'anteprima passa all'avviso; cambiando il layout del popup torna al popup.
+		form.addEventListener( 'change', ( e ) => {
+			if ( e.target.matches( '[data-bar]' ) ) {
+				setWhat( 'bar' );
+			} else if ( e.target.matches( '[data-s="layout"]' ) ) {
+				setWhat( 'popup' );
+			}
+		} );
+		if ( items.every( ( c ) => 'bar' === c.show ) ) {
+			setWhat( 'bar' );
+		}
 		$$( '[data-phase]', page ).forEach( ( b ) =>
 			b.addEventListener( 'click', () => {
 				phase = b.getAttribute( 'data-phase' );
@@ -559,6 +608,12 @@
 		const iconMode = $( '[data-icon-mode]', form );
 		iconMode.addEventListener( 'change', () => {
 			$( '[data-icon-custom]', form ).hidden = 'custom' !== iconMode.value;
+		} );
+
+		// Colore della barra visibile solo con "Personalizzato".
+		const barMode = $( '[data-bar-mode]', form );
+		barMode.addEventListener( 'change', () => {
+			$( '[data-bar-custom]', form ).hidden = 'custom' !== barMode.value;
 		} );
 
 		// "ID delle pagine" solo per Solo/Tutte tranne.

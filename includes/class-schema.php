@@ -34,6 +34,9 @@ final class LU3G_Chiusure_Schema {
 		$today = $today ?? LU3G_Chiusure_Closures::today();
 		$specs = array();
 		foreach ( LU3G_Chiusure_Closures::upcoming( $today, 365, false ) as $item ) {
+			if ( ! LU3G_Chiusure_Closures::is_closed( $item['closure'] ) ) {
+				continue; // Spedizioni sospese: l'attività è aperta.
+			}
 			$o   = $item['occ'];
 			$key = $o['s'] . '-' . $o['e'];
 			if ( isset( $specs[ $key ] ) ) {

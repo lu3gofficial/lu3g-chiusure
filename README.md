@@ -20,7 +20,7 @@ lu3g-chiusure/
 │  └─ class-updater.php     GENERATO da lu3gofficial/lu3g-updater (.lu3g-updater): non modificarlo a mano
 ├─ assets/
 │  ├─ css/admin.css, css/popup.css
-│  ├─ js/admin.js, js/popup.js, js/popup.min.js (generato con bin/minify.sh: è il file servito)
+│  ├─ js/admin.js, js/popup.js, js/bar.js (avviso fisso) e i .min.js (generati con bin/minify.sh: sono i file serviti)
 │  ├─ fonts/manrope-latin-wght.woff2, lu3g-logo.svg (pannello)
 └─ languages/lu3g-chiusure.pot
 ```
@@ -52,6 +52,16 @@ W3 Total Cache, WP Super Cache, SiteGround, WP Fastest Cache e Breeze (`lu3g_chi
   testo; personalizzato = colore scelto (vale anche per la tinta del riquadro). "Sfondo dell'icona": riquadro colorato
   o nessuno.
 
+## Avviso fisso
+- Campo "Dove si vede" (`show`: `popup`, `bar`, `both`). `bar.min.js` si carica solo se una chiusura in arrivo lo usa.
+- Posizione (`bar_pos`): `top`, `header`, `bottom`, `corner`. "Sotto l'header" cerca l'header più comune (Elementor,
+  `#masthead`, `.header-wrapper`, `#header`...); se non lo trova, la barra va in cima.
+- `.lu3g-chb-slot` riserva lo spazio nella pagina; quando esce dallo schermo la barra diventa `position: fixed` sotto
+  gli elementi fissi trovati in cima (barra di WordPress, header fisso), senza modificare il tema.
+- Ignora frequenza e ritardo; rispetta dispositivi e pagine.
+- "Spedizioni sospese" (`shipping`) non è una chiusura dell'attività: `LU3G_Chiusure_Closures::is_closed()` è falso e
+  resta fuori dai dati strutturati.
+
 ## Regole delle date
 - Non ricorrente: un periodo; riapertura vuota = giorno dopo la fine.
 - Ricorrente: contano giorno e mese. Se la fine cade prima dell'inizio nel calendario (24/12 → 06/01) il periodo
@@ -78,7 +88,7 @@ della pagina. Con "solo/tranne le pagine indicate" vale anche l'ID della pagina 
 
 ## Sviluppo
 ```sh
-sh bin/minify.sh          # dopo ogni modifica a assets/js/popup.js (esbuild; controlla i 5 KB)
+sh bin/minify.sh          # dopo ogni modifica a popup.js o bar.js (esbuild; controlla i 5 KB per file)
 sh bin/build.sh           # dist/lu3g-chiusure.zip
 sh ../lu3g-updater/bin/sync.sh .   # rigenera includes/class-updater.php
 ```
@@ -111,5 +121,7 @@ Release: Version + `LU3G_CHIUSURE_VERSION` + readme.txt, sezione nel CHANGELOG, 
 - **Colore automatico**: con l'interruttore acceso il pannello mostra il colore trovato e da dove viene; il popup lo
   usa. Spento: torna il colore scelto. Un colore chiaro (es. giallo) lascia l'icona leggibile.
 - **Icone**: una chiusura con un'altra icona, una con un'immagine, una senza; "Mostra l'icona" spento le toglie tutte.
+- **Avviso fisso**: nelle quattro posizioni resta visibile scorrendo, non copre header, menu a tendina e piè di pagina;
+  con header fisso si ferma sotto; da telefono e con la barra di WordPress visibile.
 - **Dati strutturati**: con l'opzione attiva la home contiene `specialOpeningHoursSpecification` con le chiusure dei
   prossimi 12 mesi.

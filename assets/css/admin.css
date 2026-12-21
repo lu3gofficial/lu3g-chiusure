@@ -145,6 +145,8 @@
 .lch-layout__pic--modal { background: #d4d4d8; }
 .lch-layout__pic--modal i { top: 16px; left: 30%; width: 40%; height: 30px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
 .lch-layout__pic--top i { top: 0; left: 0; right: 0; height: 12px; border-radius: 0; }
+.lch-layout__pic--header::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 16px; background: #d4d4d8; }
+.lch-layout__pic--header i { top: 16px; left: 0; right: 0; height: 12px; border-radius: 0; }
 .lch-layout__pic--bottom i { bottom: 0; left: 0; right: 0; height: 12px; border-radius: 0; }
 .lch-layout__pic--corner i { right: 6px; bottom: 6px; width: 38%; height: 22px; }
 .lch-range input { width: 100%; accent-color: var(--ink); }
@@ -156,6 +158,8 @@
 .lch-seg { display: inline-flex; padding: 3px; border-radius: 10px; background: #f4f4f5; }
 .lch-seg button { padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .lch-seg button.is-active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.lch-seg--full { display: flex; margin-bottom: 12px; }
+.lch-seg--full button { flex: 1; }
 .lch-preview .lch-field { margin-bottom: 12px; }
 .lch-preview > .lch-btn { margin-top: 12px; }
 .lch-screen { position: relative; height: 420px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; container-type: inline-size; }

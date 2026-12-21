@@ -79,7 +79,8 @@ final class LU3G_Chiusure_Admin {
 		wp_enqueue_style( 'lu3g-chiusure-admin', LU3G_CHIUSURE_URL . 'assets/css/admin.css', array(), LU3G_CHIUSURE_VERSION );
 		wp_add_inline_style( 'lu3g-chiusure-admin', '@font-face{font-family:"LU3G Manrope";src:url(' . esc_url( LU3G_CHIUSURE_URL . 'assets/fonts/manrope-latin-wght.woff2' ) . ') format("woff2");font-weight:200 800;font-display:swap}' );
 		wp_enqueue_script( 'lu3g-chiusure-popup', LU3G_CHIUSURE_URL . 'assets/js/popup.js', array(), LU3G_CHIUSURE_VERSION, true );
-		wp_enqueue_script( 'lu3g-chiusure-admin', LU3G_CHIUSURE_URL . 'assets/js/admin.js', array( 'wp-color-picker', 'lu3g-chiusure-popup' ), LU3G_CHIUSURE_VERSION, true );
+		wp_enqueue_script( 'lu3g-chiusure-bar', LU3G_CHIUSURE_URL . 'assets/js/bar.js', array( 'lu3g-chiusure-popup' ), LU3G_CHIUSURE_VERSION, true );
+		wp_enqueue_script( 'lu3g-chiusure-admin', LU3G_CHIUSURE_URL . 'assets/js/admin.js', array( 'wp-color-picker', 'lu3g-chiusure-bar' ), LU3G_CHIUSURE_VERSION, true );
 
 		$types = array();
 		foreach ( LU3G_Chiusure_Closures::types() as $k => $t ) {
@@ -126,6 +127,7 @@ final class LU3G_Chiusure_Admin {
 					'noDates'       => __( 'Inserisci le date di inizio e fine.', 'lu3g-chiusure' ),
 					'unsaved'       => __( 'Modifiche non salvate', 'lu3g-chiusure' ),
 					'pickImage'     => __( 'Scegli l\'immagine dell\'icona', 'lu3g-chiusure' ),
+					'bar'           => __( 'avviso fisso', 'lu3g-chiusure' ),
 					'useImage'      => __( 'Usa questa immagine', 'lu3g-chiusure' ),
 				),
 			)
@@ -155,6 +157,7 @@ final class LU3G_Chiusure_Admin {
 			$out[] = array(
 				'id'     => $c['id'],
 				'type'   => $c['type'],
+				'show'   => $c['show'],
 				'icon'   => $ic['key'],
 				'img'    => $ic['img'],
 				'notice' => (int) $c['notice_days'],
@@ -257,7 +260,8 @@ final class LU3G_Chiusure_Admin {
 			)
 		);
 		if ( $cur ) {
-			$now = 'active' === $cur['phase'] ? __( 'Chiuso', 'lu3g-chiusure' ) : __( 'Preavviso', 'lu3g-chiusure' );
+			$closed = LU3G_Chiusure_Closures::is_closed( $cur['closure'] ) ? __( 'Chiuso', 'lu3g-chiusure' ) : __( 'Spedizioni sospese', 'lu3g-chiusure' );
+			$now    = 'active' === $cur['phase'] ? $closed : __( 'Preavviso', 'lu3g-chiusure' );
 		} else {
 			$now = __( 'Aperto', 'lu3g-chiusure' );
 		}
@@ -266,7 +270,7 @@ final class LU3G_Chiusure_Admin {
 		echo '<div class="wrap lu3g-chiusure"><h1 class="screen-reader-text">' . esc_html__( 'Chiusure', 'lu3g-chiusure' ) . '</h1>';
 		echo '<header class="lch-hero"><div class="lch-hero__glow" aria-hidden="true"></div><div class="lch-hero__brand"><div class="lch-hero__logo">' . $logo . '</div><div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG del plugin
 		echo '<p class="lch-hero__eyebrow">LU3G Chiusure</p><h2 class="lch-hero__title">' . esc_html__( 'Chiusure dell\'attività', 'lu3g-chiusure' ) . '</h2>';
-		echo '<p class="lch-hero__lead">' . esc_html__( 'Ferie, feste, ponti e chiusure straordinarie: i visitatori le vedono in un popup leggero, con il preavviso che scegli. Funziona anche con le pagine in cache.', 'lu3g-chiusure' ) . '</p></div></div>';
+		echo '<p class="lch-hero__lead">' . esc_html__( 'Ferie, feste, ponti e chiusure straordinarie: i visitatori le vedono in un popup leggero o in un avviso sempre visibile, con il preavviso che scegli. Funziona anche con le pagine in cache.', 'lu3g-chiusure' ) . '</p></div></div>';
 		echo '<dl class="lch-stats"><div><dt>' . esc_html__( 'Chiusure', 'lu3g-chiusure' ) . '</dt><dd>' . count( $list ) . '</dd></div><div><dt>' . esc_html__( 'Attive', 'lu3g-chiusure' ) . '</dt><dd>' . (int) $on . '</dd></div><div><dt>' . esc_html__( 'Oggi', 'lu3g-chiusure' ) . '</dt><dd>' . esc_html( $now ) . '</dd></div></dl>';
 		echo '</header>';
 
@@ -363,7 +367,7 @@ final class LU3G_Chiusure_Admin {
 	private static function tab_closures( array $list, int $today ) {
 		self::form_open( 'closures' );
 		echo '<div class="lch-card"><div class="lch-card__head"><div><h3>' . esc_html__( 'Elenco chiusure', 'lu3g-chiusure' ) . '</h3>';
-		echo '<p class="lch-help">' . esc_html__( 'Il popup mostra prima una chiusura in corso, altrimenti il preavviso della più vicina. Trascina le righe o usa le frecce per riordinarle.', 'lu3g-chiusure' ) . '</p></div>';
+		echo '<p class="lch-help">' . esc_html__( 'Il sito mostra prima una chiusura in corso, altrimenti il preavviso della più vicina. Trascina le righe o usa le frecce per riordinarle.', 'lu3g-chiusure' ) . '</p></div>';
 		echo '<button type="button" class="lch-btn lch-btn--primary" data-add><span aria-hidden="true">+</span> ' . esc_html__( 'Aggiungi chiusura', 'lu3g-chiusure' ) . '</button></div>';
 
 		echo '<div class="lch-rows" data-rows>';
@@ -427,6 +431,18 @@ final class LU3G_Chiusure_Admin {
 		self::input( $n . '[start]', __( 'Data inizio', 'lu3g-chiusure' ), $c['start'], 'date', '', 'data-f="start"' );
 		self::input( $n . '[end]', __( 'Data fine', 'lu3g-chiusure' ), $c['end'], 'date', __( 'Ultimo giorno di chiusura.', 'lu3g-chiusure' ), 'data-f="end"' );
 		self::input( $n . '[reopen]', __( 'Data di riapertura (facoltativa)', 'lu3g-chiusure' ), $c['reopen'], 'date', __( 'Vuota = il giorno dopo la fine.', 'lu3g-chiusure' ), 'data-f="reopen"' );
+		self::select(
+			$n . '[show]',
+			__( 'Dove si vede', 'lu3g-chiusure' ),
+			array(
+				'popup' => __( 'Popup', 'lu3g-chiusure' ),
+				'bar'   => __( 'Avviso fisso, sempre visibile', 'lu3g-chiusure' ),
+				'both'  => __( 'Popup e avviso fisso', 'lu3g-chiusure' ),
+			),
+			$c['show'],
+			__( 'L\'avviso fisso resta sulla pagina per tutto il periodo. Posizione e colore si scelgono in Aspetto e comportamento.', 'lu3g-chiusure' ),
+			'data-f="show"'
+		);
 		echo '</div><div class="lch-recurring">';
 		self::toggle( $n . '[recurring]', __( 'Ricorrenza annuale', 'lu3g-chiusure' ), ! empty( $c['recurring'] ), __( 'Vale ogni anno: contano solo giorno e mese, anche a cavallo d\'anno (es. 24/12 → 06/01). Con la tipologia Pasqua le date seguono la Pasqua di ogni anno.', 'lu3g-chiusure' ), 'data-f="recurring"' );
 		echo '</div>';
@@ -538,7 +554,7 @@ final class LU3G_Chiusure_Admin {
 		}
 		echo '</div><label class="lch-field lch-range"><span>' . esc_html__( 'Arrotondamento degli angoli', 'lu3g-chiusure' ) . ' <output data-radius-out>' . (int) $s['radius'] . ' px</output></span><input type="range" name="' . esc_attr( $n ) . '[radius]" min="0" max="40" step="1" value="' . (int) $s['radius'] . '" data-s="radius"></label>';
 		echo '<div class="lch-auto">';
-		self::toggle( $n . '[show_icons]', __( 'Mostra l\'icona nel popup', 'lu3g-chiusure' ), ! empty( $s['show_icons'] ), __( 'Spento: nessuna icona per nessuna chiusura. Acceso: ogni chiusura usa l\'icona scelta nell\'Elenco chiusure (della tipologia, un\'altra, un\'immagine o nessuna).', 'lu3g-chiusure' ), 'data-s="show_icons"' );
+		self::toggle( $n . '[show_icons]', __( 'Mostra l\'icona nel popup e nell\'avviso fisso', 'lu3g-chiusure' ), ! empty( $s['show_icons'] ), __( 'Spento: nessuna icona per nessuna chiusura. Acceso: ogni chiusura usa l\'icona scelta nell\'Elenco chiusure (della tipologia, un\'altra, un\'immagine o nessuna).', 'lu3g-chiusure' ), 'data-s="show_icons"' );
 		echo '<div class="lch-grid lch-grid--3 lch-iconcolors">';
 		self::select(
 			$n . '[icon_mode]',
@@ -563,6 +579,41 @@ final class LU3G_Chiusure_Admin {
 			__( 'Il riquadro è una tinta leggera del colore dell\'icona.', 'lu3g-chiusure' )
 		);
 		echo '</div></div></div>';
+
+		// Avviso fisso.
+		echo '<div class="lch-card"><h3>' . esc_html__( 'Avviso fisso', 'lu3g-chiusure' ) . '</h3><p class="lch-help">' . esc_html__( 'Per le chiusure con "Avviso fisso" nell\'Elenco chiusure. Resta visibile anche scorrendo la pagina e non copre l\'header del sito.', 'lu3g-chiusure' ) . '</p><div class="lch-layouts">';
+		$bars = array(
+			'top'    => array( __( 'In cima alla pagina', 'lu3g-chiusure' ), __( 'Sopra l\'header.', 'lu3g-chiusure' ) ),
+			'header' => array( __( 'Sotto l\'header', 'lu3g-chiusure' ), __( 'Tra il menu e il contenuto.', 'lu3g-chiusure' ) ),
+			'bottom' => array( __( 'In fondo allo schermo', 'lu3g-chiusure' ), __( 'Barra in basso.', 'lu3g-chiusure' ) ),
+			'corner' => array( __( 'Riquadro nell\'angolo', 'lu3g-chiusure' ), __( 'In basso a destra; sul telefono è una barra.', 'lu3g-chiusure' ) ),
+		);
+		foreach ( $bars as $k => $l ) {
+			printf(
+				'<label class="lch-layout"><input type="radio" name="%1$s[bar_pos]" value="%2$s" %3$s data-bar><span class="lch-layout__pic lch-layout__pic--%2$s" aria-hidden="true"><i></i></span><strong>%4$s</strong><small>%5$s</small></label>',
+				esc_attr( $n ),
+				esc_attr( $k ),
+				checked( $s['bar_pos'], $k, false ),
+				esc_html( $l[0] ),
+				esc_html( $l[1] )
+			);
+		}
+		echo '</div><div class="lch-grid lch-grid--3 lch-iconcolors">';
+		self::select(
+			$n . '[bar_mode]',
+			__( 'Colore della barra', 'lu3g-chiusure' ),
+			array(
+				'auto'   => __( 'Automatico (colore principale)', 'lu3g-chiusure' ),
+				'custom' => __( 'Personalizzato', 'lu3g-chiusure' ),
+			),
+			$s['bar_mode'],
+			__( 'Il testo diventa bianco o nero da solo, per restare leggibile.', 'lu3g-chiusure' ),
+			'data-bar-mode data-bar'
+		);
+		echo '<div class="lch-field" data-bar-custom' . ( 'custom' === $s['bar_mode'] ? '' : ' hidden' ) . '><label for="lch-color-bar">' . esc_html__( 'Sfondo della barra', 'lu3g-chiusure' ) . '</label><div><input type="text" class="lch-color" id="lch-color-bar" name="' . esc_attr( $n ) . '[bar_bg]" value="' . esc_attr( $s['bar_bg'] ) . '" data-default-color="#b91c1c"></div></div>';
+		echo '</div><div class="lch-auto">';
+		self::toggle( $n . '[bar_close]', __( 'Il visitatore può chiuderlo', 'lu3g-chiusure' ), ! empty( $s['bar_close'] ), __( 'Spento: l\'avviso resta sempre visibile. Acceso: appare una × e, se chiuso, torna alla visita successiva.', 'lu3g-chiusure' ), 'data-bar' );
+		echo '</div></div>';
 
 		// Pulsanti.
 		echo '<div class="lch-card"><h3>' . esc_html__( 'Pulsanti', 'lu3g-chiusure' ) . '</h3><div class="lch-grid lch-grid--3">';
@@ -631,10 +682,11 @@ final class LU3G_Chiusure_Admin {
 		// Anteprima live.
 		echo '<aside class="lch-split__side"><div class="lch-card lch-preview"><div class="lch-card__head"><h3>' . esc_html__( 'Anteprima', 'lu3g-chiusure' ) . '</h3>';
 		echo '<div class="lch-seg" role="group" aria-label="' . esc_attr__( 'Fase', 'lu3g-chiusure' ) . '"><button type="button" class="is-active" data-phase="notice" aria-pressed="true">' . esc_html__( 'Preavviso', 'lu3g-chiusure' ) . '</button><button type="button" data-phase="active" aria-pressed="false">' . esc_html__( 'In corso', 'lu3g-chiusure' ) . '</button></div></div>';
+		echo '<div class="lch-seg lch-seg--full" role="group" aria-label="' . esc_attr__( 'Cosa mostrare', 'lu3g-chiusure' ) . '"><button type="button" class="is-active" data-what="popup" aria-pressed="true">' . esc_html__( 'Popup', 'lu3g-chiusure' ) . '</button><button type="button" data-what="bar" aria-pressed="false">' . esc_html__( 'Avviso fisso', 'lu3g-chiusure' ) . '</button></div>';
 		echo '<label class="lch-field"><span class="screen-reader-text">' . esc_html__( 'Chiusura da mostrare', 'lu3g-chiusure' ) . '</span><select data-preview-pick></select></label>';
 		echo '<div class="lch-screen" data-screen aria-hidden="true"><div class="lch-screen__bar"><i></i><i></i><i></i></div><div class="lch-screen__page"><b></b><span></span><span></span><span></span><em></em><em></em></div></div>';
 		echo '<button type="button" class="lch-btn" data-preview-real>' . esc_html__( 'Prova a tutto schermo', 'lu3g-chiusure' ) . '</button>';
-		echo '<p class="lch-help">' . esc_html__( 'L\'anteprima si aggiorna mentre modifichi. "Prova a tutto schermo" apre il popup vero in questa pagina: provalo anche con Tab ed Esc.', 'lu3g-chiusure' ) . '</p>';
+		echo '<p class="lch-help">' . esc_html__( 'L\'anteprima si aggiorna mentre modifichi. "Prova a tutto schermo" lo apre davvero in questa pagina: il popup provalo anche con Tab ed Esc.', 'lu3g-chiusure' ) . '</p>';
 		echo '</div></aside></div>';
 
 		self::savebar();

@@ -179,6 +179,9 @@
 		return root;
 	};
 
+	/** Dispositivo ammesso dalle impostazioni (mobile = fino a 767 px). */
+	const device = ( S ) => 'all' === S.devices || ( 'mobile' === S.devices ) === W.matchMedia( '(max-width: 767px)' ).matches;
+
 	/** Avvio: legge i dati, sceglie la chiusura, controlla dispositivo e frequenza, poi apre dopo il ritardo. */
 	const run = () => {
 		const el = doc.getElementById( 'lu3g-chiusure-data' );
@@ -193,12 +196,9 @@
 		}
 		const S = D.settings;
 		const t = today( D );
-		const p = pick( D, t );
-		if ( ! p ) {
-			return;
-		}
-		const mob = W.matchMedia( '(max-width: 767px)' ).matches;
-		if ( ( 'desktop' === S.devices && mob ) || ( 'mobile' === S.devices && ! mob ) ) {
+		// Le chiusure con il solo avviso fisso le mostra bar.js.
+		const p = pick( { closures: D.closures.filter( ( c ) => 'bar' !== c.show ) }, t );
+		if ( ! p || ! device( S ) ) {
 			return;
 		}
 		// Chiave con ID, fase e inizio del periodo: preavviso e chiusura in corso (e ogni anno) contano a parte.
@@ -220,8 +220,8 @@
 		}, S.delay * 1e3 );
 	};
 
-	// Usato dall'anteprima del pannello (render) e dai test (pick, today).
-	W.LU3GChiusure = { render, pick, today };
+	// Usato da bar.js (pick, today, device) e dall'anteprima del pannello (render).
+	W.LU3GChiusure = { render, pick, today, device };
 
 	if ( 'loading' === doc.readyState ) {
 		doc.addEventListener( 'DOMContentLoaded', run );

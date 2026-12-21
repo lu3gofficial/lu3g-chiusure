@@ -270,3 +270,79 @@ html.lu3g-ch-lock { overflow: hidden !important; }
 /* -------------------------------------------------------------- anteprima nel pannello */
 
 .lu3g-ch--preview { position: absolute; z-index: 1; }
+
+/* ==========================================================================
+ * Avviso fisso (bar.js), classi lu3g-chb-. Variabili: --lu3g-bar-bg, --lu3g-bar-text (sempre leggibile sullo sfondo).
+ * .lu3g-chb-slot tiene il posto della barra nella pagina; .is-stuck la fissa quando si scorre.
+ * ======================================================================= */
+
+.lu3g-chb-slot { display: block; flex: none; clear: both; width: 100%; margin: 0; padding: 0; }
+.lu3g-chb,
+.lu3g-chb * { box-sizing: border-box; }
+.lu3g-chb {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	margin: 0;
+	padding: 12px max(20px, calc((100% - 1100px) / 2));
+	background: var(--lu3g-bar-bg, #0f766e);
+	color: var(--lu3g-bar-text, #fff);
+	font-family: inherit;
+	text-align: left;
+}
+.lu3g-chb.is-stuck,
+.lu3g-chb--bottom,
+.lu3g-chb--corner { z-index: 99990; } /* Sotto la barra di WordPress (99999) e il popup. */
+.lu3g-chb.is-stuck { position: fixed; left: 0; right: 0; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .35); }
+.lu3g-chb--bottom { position: fixed; right: 0; bottom: 0; left: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 24px -10px rgba(0, 0, 0, .35); }
+.lu3g-chb .lu3g-chb-icon { display: inline-flex; flex: 0 0 auto; color: inherit; }
+.lu3g-chb .lu3g-chb-icon svg { display: block; width: 26px; height: 26px; }
+.lu3g-chb .lu3g-chb-icon img { display: block; width: 30px; height: 30px; margin: 0; border: 0; border-radius: 6px; object-fit: contain; }
+.lu3g-chb .lu3g-chb-text { min-width: 0; margin: 0; padding: 0; color: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: normal; text-transform: none; overflow-wrap: anywhere; }
+.lu3g-chb .lu3g-chb-text strong { margin-right: 4px; color: inherit; font-weight: 700; }
+.lu3g-chb .lu3g-chb-text span { color: inherit; }
+.lu3g-chb .lu3g-chb-text a { margin-left: 4px; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.lu3g-chb .lu3g-chb-x {
+	all: unset;
+	box-sizing: border-box;
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin: -6px -8px -6px 0;
+	border-radius: 50%;
+	color: inherit;
+	cursor: pointer;
+}
+.lu3g-chb .lu3g-chb-x:hover { background: rgba(127, 127, 127, .3); }
+.lu3g-chb .lu3g-chb-x:focus-visible,
+.lu3g-chb .lu3g-chb-text a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Riquadro nell'angolo; sul telefono diventa la barra in basso. */
+.lu3g-chb--corner { position: fixed; right: 0; bottom: 0; left: 0; padding: 12px 20px; }
+@media (min-width: 601px) {
+	.lu3g-chb--corner { right: 20px; bottom: 20px; left: auto; align-items: flex-start; justify-content: flex-start; width: 360px; padding: 16px 18px; border-radius: min(var(--lu3g-radius, 18px), 24px); box-shadow: 0 18px 44px -12px rgba(0, 0, 0, .4); }
+	.lu3g-chb--corner .lu3g-chb-text { flex: 1 1 auto; font-size: 15px; }
+	.lu3g-chb--corner .lu3g-chb-text strong { display: block; margin: 0 0 2px; font-size: 16px; }
+	.lu3g-chb--corner .lu3g-chb-text a { margin-left: 0; }
+}
+@media (max-width: 600px) {
+	.lu3g-chb { gap: 10px; justify-content: flex-start; padding: 10px 16px; }
+	.lu3g-chb .lu3g-chb-text { flex: 1 1 auto; font-size: 15px; }
+}
+@media print {
+	.lu3g-chb-slot { display: none; }
+}
+
+/* Anteprima nel pannello: dentro il finto schermo. */
+.lu3g-chb--preview { position: absolute; z-index: 1; top: 0; right: 0; left: 0; gap: 10px; padding: 10px 14px; }
+.lu3g-chb--preview .lu3g-chb-text { font-size: 13px; }
+.lu3g-chb--preview.lu3g-chb--header { top: 56px; }
+.lu3g-chb--preview.lu3g-chb--bottom { top: auto; bottom: 0; }
+.lu3g-chb--preview.lu3g-chb--corner { top: auto; right: 12px; bottom: 12px; left: auto; width: 78%; }

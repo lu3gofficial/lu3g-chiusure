@@ -95,6 +95,10 @@ final class LU3G_Chiusure_Plugin {
 			'icon_mode'      => 'auto',    // auto = colore principale (o del testo se poco leggibile) | custom = icon_color.
 			'icon_color'     => '#18181b',
 			'icon_bg'        => 'tint',    // tint = riquadro colorato dietro l'icona | none = senza riquadro.
+			'bar_pos'        => 'top',     // Avviso fisso: top | header (sotto l'header) | bottom | corner.
+			'bar_mode'       => 'auto',    // auto = colore principale | custom = bar_bg.
+			'bar_bg'         => '#b91c1c',
+			'bar_close'      => false,     // Pulsante per chiuderlo (fino alla fine della sessione).
 			'text'           => '#18181b',
 			'bg'             => '#ffffff',
 			'radius'         => 18,
@@ -143,6 +147,10 @@ final class LU3G_Chiusure_Plugin {
 		$out['icon_mode']  = self::choice( $in['icon_mode'] ?? '', array( 'auto', 'custom' ), $d['icon_mode'] );
 		$out['icon_color'] = sanitize_hex_color( $in['icon_color'] ?? '' ) ?: $d['icon_color'];
 		$out['icon_bg']    = self::choice( $in['icon_bg'] ?? '', array( 'tint', 'none' ), $d['icon_bg'] );
+		$out['bar_pos']    = self::choice( $in['bar_pos'] ?? '', array( 'top', 'header', 'bottom', 'corner' ), $d['bar_pos'] );
+		$out['bar_mode']   = self::choice( $in['bar_mode'] ?? '', array( 'auto', 'custom' ), $d['bar_mode'] );
+		$out['bar_bg']     = sanitize_hex_color( $in['bar_bg'] ?? '' ) ?: $d['bar_bg'];
+		$out['bar_close']  = ! empty( $in['bar_close'] );
 		$out['text']      = sanitize_hex_color( $in['text'] ?? '' ) ?: $d['text'];
 		$out['bg']        = sanitize_hex_color( $in['bg'] ?? '' ) ?: $d['bg'];
 		$out['radius']    = max( 0, min( 40, absint( $in['radius'] ?? $d['radius'] ) ) );
